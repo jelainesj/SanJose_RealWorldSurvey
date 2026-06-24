@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Registration</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #fbeaf0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .form-wrap {
+      max-width: 480px;
+      width: 100%;
+      background: #fff0f5;
+      border-radius: 16px;
+      border: 1px solid #f4c0d1;
+      padding: 2rem;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #f4c0d1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem;
+    }
+
+    .icon-circle i {
+      font-size: 22px;
+      color: #993556;
+    }
+
+    .form-header h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #72243e;
+      margin-bottom: 4px;
+    }
+
+    .form-header p {
+      font-size: 13px;
+      color: #993556;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #72243e;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #ed93b1;
+      background: #fff;
+      font-size: 14px;
+      color: #4b1528;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #d4537e;
+      box-shadow: 0 0 0 3px #fbeaf0;
+    }
+
+    .field select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d4537e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #f4c0d1;
+      margin: 1.25rem 0;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 10px;
+      background: #d4537e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.15s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .submit-btn:hover {
+      background: #993556;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+      background: #fbeaf0;
+      border-radius: 8px;
+      border: 1px solid #ed93b1;
+      color: #72243e;
+      font-size: 14px;
+      margin-top: 1rem;
+      line-height: 1.8;
+    }
+
+    .success-msg i {
+      font-size: 24px;
+      color: #d4537e;
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-wrap">
+    <div class="form-header">
+      <div class="icon-circle">
+        <i class="ti ti-user-plus"></i>
+      </div>
+      <h2>Guest Registration</h2>
+      <p>Please fill in your details below</p>
+    </div>
+
+    <div class="field">
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" placeholder="e.g. Maria Santos" required>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" placeholder="e.g. 28" min="1" max="120" required>
+      </div>
+      <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="">Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" placeholder="e.g. maria@email.com">
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone number</label>
+      <input type="tel" id="phone" name="phone" placeholder="e.g. 09XX XXX XXXX">
+    </div>
+
+    <button class="submit-btn" id="submitBtn">
+      <i class="ti ti-send"></i>
+      Register
+    </button>
+
+    <div class="success-msg" id="successMsg">
+      <i class="ti ti-circle-check"></i>
+      Registration submitted successfully!
+    </div>
+  </div>
+
+  <script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbyqUJK8zTDrCgQ_eTrjKRzw7z-6ERp_mbekuAzSjcJCc-38qn1Rd0MPtqwSd_QdBGjC/exec';
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const age = document.getElementById('age').value.trim();
+
+      if (!name || !age) {
+        alert('Please fill in your name and age.');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('name', name);
+      formData.append('age', age);
+      formData.append('gender', document.getElementById('gender').value);
+      formData.append('email', document.getElementById('email').value.trim());
+      formData.append('phone', document.getElementById('phone').value.trim());
+
+      const btn = document.getElementById('submitBtn');
+      btn.innerHTML = '<i class="ti ti-loader"></i> Submitting…';
+      btn.disabled = true;
+
+      fetch(scriptURL, { method: 'POST', body: formData })
+        .then(() => {
+          document.getElementById('successMsg').style.display = 'block';
+          btn.style.display = 'none';
+          document.getElementById('name').value = '';
+          document.getElementById('age').value = '';
+          document.getElementById('gender').value = '';
+          document.getElementById('email').value = '';
+          document.getElementById('phone').value = '';
+        })
+        .catch(err => {
+          alert('Error: ' + err.message);
+          btn.innerHTML = '<i class="ti ti-send"></i> Register';
+          btn.disabled = false;
+        });
+    });
+  </script>
+
+</body>
+</html>
